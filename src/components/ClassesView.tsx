@@ -251,7 +251,7 @@ export function ClassesView({
                       <button
                         type="button"
                         onClick={() => onOpenRecordForStudent(student)}
-                        className="min-h-[44px] px-3.5 rounded-xl bg-[var(--color-sky-soft)] text-[var(--color-sky-deep)] text-xs font-bold hover:bg-[#DCE7F1] inline-flex items-center gap-1.5 whitespace-nowrap"
+                        className="min-h-[44px] px-3.5 rounded-xl bg-[var(--color-sky-soft)] text-[var(--color-sky-deep)] text-xs font-bold hover:bg-[#DCEBFE] inline-flex items-center gap-1.5 whitespace-nowrap"
                       >
                         <Hand className="h-3.5 w-3.5" />
                         <span>رصد</span>

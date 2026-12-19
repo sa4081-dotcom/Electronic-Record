@@ -2,6 +2,7 @@ import { ArrowLeft, Printer } from 'lucide-react';
 import { CoverInfo } from '../types';
 import { SEMESTERS } from '../storage';
 import { CornerOrnament } from './CornerOrnament';
+import { DeveloperFooter } from './DeveloperFooter';
 import { PWAInstallButton } from './PWAInstallButton';
 
 interface CoverPageProps {
@@ -49,11 +50,11 @@ export function CoverPage({
                   <rect x="10" y="7" width="28" height="34" rx="4" stroke="currentColor" strokeWidth="2.2" />
                   <line x1="17" y1="7" x2="17" y2="41" stroke="#C4A46A" strokeWidth="2.2" />
                   <path d="M22 18h10M22 24h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeOpacity="0.45" />
-                  <path d="M22.5 31.5l2.8 2.8 5.2-5.2" stroke="#6B94BA" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M22.5 31.5l2.8 2.8 5.2-5.2" stroke="#1D6FD1" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
 
-              <h1 className="font-serif-ar text-3xl sm:text-4xl font-bold text-[#7A545C]">
+              <h1 className="font-serif-ar text-3xl sm:text-4xl font-bold text-[#1D6FD1]">
                 سجل سلوك إلكتروني
               </h1>
               <div className="mx-auto mt-3 h-px w-24 bg-[var(--color-gold)]/60" />
@@ -101,7 +102,7 @@ export function CoverPage({
                 <label className="text-xs font-semibold text-[var(--color-gold-deep)] mb-1.5">
                   الفصل الدراسي
                 </label>
-                <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-[var(--color-surface-cream)] border border-[var(--color-border-soft)]">
+                <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[var(--color-surface-cream)] border border-[var(--color-border-soft)]">
                   {SEMESTERS.map((sem) => {
                     const active = cover.semester === sem;
                     return (
@@ -179,10 +180,7 @@ export function CoverPage({
           </div>
         </div>
 
-        <footer className="no-print mt-4 text-center text-[11px] leading-relaxed text-[var(--color-ink-muted)]">
-          <div>إعداد المطور سليمان محمودي</div>
-          <div>Developed by Sulaiman Mahmoudi · sa4081@gmail.com</div>
-        </footer>
+        <DeveloperFooter className="mt-5" />
       </div>
     </div>
   );

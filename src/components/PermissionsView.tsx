@@ -27,7 +27,7 @@ export function PermissionsView({
   students,
   permissions,
   defaultYear,
-  defaultSemester,
+  defaultSemester: _defaultSemester,
   onAddPermission,
   onDeletePermission,
   onGoToClasses,
@@ -68,13 +68,7 @@ export function PermissionsView({
     return Array.from(set).filter(Boolean);
   }, [permissions, defaultYear]);
 
-  const semesterOptions = useMemo(() => {
-    const set = new Set<string>(['الأول', 'الثاني', 'الثالث', defaultSemester]);
-    permissions.forEach((p) => {
-      if (p.semester) set.add(p.semester);
-    });
-    return Array.from(set).filter(Boolean);
-  }, [permissions, defaultSemester]);
+  const semesterOptions = useMemo(() => ['الأول', 'الثاني'], []);
 
   const filtered = useMemo(() => {
     return permissions

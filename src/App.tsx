@@ -33,6 +33,7 @@ import { OneTapRecordView } from './components/OneTapRecordView';
 import { PermissionsView } from './components/PermissionsView';
 import { ReportsView } from './components/ReportsView';
 import { SettingsView } from './components/SettingsView';
+import { DeveloperFooter } from './components/DeveloperFooter';
 
 interface ToastState {
   message: string;
@@ -321,7 +322,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setView('cover')}
-                className="font-serif-ar text-lg sm:text-xl font-bold text-[#7A545C] whitespace-nowrap shrink-0"
+                className="font-serif-ar text-lg sm:text-xl font-bold text-[#1D6FD1] whitespace-nowrap shrink-0"
               >
                 سجل سلوك إلكتروني
               </button>
@@ -337,7 +338,7 @@ export default function App() {
                       onClick={() => setView(item.id)}
                       className={`py-2 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
                         active
-                          ? 'border-[var(--color-gold)] text-[var(--color-blush-deep)]'
+                          ? 'border-[#1D6FD1] text-[#1D6FD1]'
                           : 'border-transparent text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]'
                       }`}
                     >
@@ -383,7 +384,7 @@ export default function App() {
 
           {/* Main Content */}
           <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 pb-24 md:pb-12">
-            <h1 className="no-print font-serif-ar text-2xl sm:text-3xl font-bold text-[#6E5056] mb-5">
+            <h1 className="no-print font-serif-ar text-2xl sm:text-3xl font-bold text-[#1D6FD1] mb-5">
               {activeTitle}
             </h1>
 
@@ -457,6 +458,12 @@ export default function App() {
                 onNotify={(msg) => showToast(msg)}
               />
             ) : null}
+
+            {view !== 'reports' ? (
+              <div className="mt-10 pt-5 border-t border-[var(--color-border-soft)]">
+                <DeveloperFooter />
+              </div>
+            ) : null}
           </main>
 
           {/* Thumb-Zone Mobile Bottom Tab Bar */}
@@ -474,7 +481,7 @@ export default function App() {
                     type="button"
                     onClick={() => setView(item.id)}
                     className={`flex flex-col items-center justify-center min-h-[48px] transition-colors ${
-                      active ? 'text-[var(--color-blush-deep)]' : 'text-[var(--color-ink-muted)]'
+                      active ? 'text-[#1D6FD1]' : 'text-[var(--color-ink-muted)]'
                     }`}
                   >
                     <Icon className="h-5 w-5" strokeWidth={active ? 2.3 : 1.8} />

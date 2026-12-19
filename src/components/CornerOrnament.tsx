@@ -39,7 +39,7 @@ export function CornerOrnament({ position, className = '' }: CornerOrnamentProps
       />
       <path
         d="M25 10C28 9.2 30.8 10.6 31.2 13.4C28.4 14.4 25.8 12.8 25 10Z"
-        fill="#6B94BA"
+        fill="#1D6FD1"
         fillOpacity="0.3"
       />
       <circle cx="11.5" cy="11.5" r="2.2" fill="#C4A46A" fillOpacity="0.72" />

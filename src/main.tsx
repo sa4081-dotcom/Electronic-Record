@@ -23,14 +23,14 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryS
       return (
         <div
           dir="rtl"
-          className="min-h-[100dvh] flex flex-col items-center justify-center bg-[#FBF7F3] px-6 text-center text-[#4A3F3D]"
+          className="min-h-[100dvh] flex flex-col items-center justify-center bg-[#EAF3FF] px-6 text-center text-[#4A3F3D]"
         >
-          <div className="max-w-sm w-full rounded-3xl bg-white border border-[#E8DDD4] p-8 shadow-sm space-y-4">
-            <h1 className="font-serif-ar text-2xl font-bold text-[#3E5F80]">سجل سلوك إلكتروني</h1>
+          <div className="max-w-sm w-full rounded-3xl bg-white border border-[#CFE0F5] p-8 shadow-sm space-y-4">
+            <h1 className="font-serif-ar text-2xl font-bold text-[#1D6FD1]">سجل سلوك إلكتروني</h1>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="w-full min-h-[48px] rounded-2xl bg-[#6B94BA] px-5 text-sm font-bold text-white hover:bg-[#567FA6]"
+              className="w-full min-h-[48px] rounded-2xl bg-[#1D6FD1] px-5 text-sm font-bold text-white hover:bg-[#165BB0]"
             >
               إعادة تحميل الصفحة
             </button>

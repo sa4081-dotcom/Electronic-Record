@@ -20,7 +20,7 @@ export const DEFAULT_PRESETS: BehaviorPreset[] = [
   { id: 'n-6', type: 'negative', label: 'سلوك غير لائق' },
 ];
 
-export const SEMESTERS = ['الأول', 'الثاني', 'الثالث'];
+export const SEMESTERS = ['الأول', 'الثاني'];
 export const PERMISSION_TYPES: PermissionType[] = ['إذن خروج', 'تأخر', 'استئذان'];
 
 export function getTodayISO(): string {
@@ -83,7 +83,7 @@ export function loadRegisterData(): RegisterData {
       teacher: typeof rawCover.teacher === 'string' ? rawCover.teacher : base.cover.teacher,
       principal: typeof rawCover.principal === 'string' ? rawCover.principal : base.cover.principal,
       academicYear: typeof rawCover.academicYear === 'string' ? rawCover.academicYear : base.cover.academicYear,
-      semester: typeof rawCover.semester === 'string' ? rawCover.semester : base.cover.semester,
+      semester: rawCover.semester === 'الثاني' ? 'الثاني' : 'الأول',
       signatureName:
         typeof rawCover.signatureName === 'string' && rawCover.signatureName.trim() !== 'سليمان علي'
           ? rawCover.signatureName
@@ -126,20 +126,25 @@ export function loadRegisterData(): RegisterData {
             date: typeof r.date === 'string' && r.date ? r.date : getTodayISO(),
             time: typeof r.time === 'string' && r.time ? r.time : '08:00',
             academicYear: typeof r.academicYear === 'string' && r.academicYear ? r.academicYear : cover.academicYear,
-            semester: typeof r.semester === 'string' && r.semester ? r.semester : cover.semester,
+            semester: r.semester === 'الثاني' ? 'الثاني' : 'الأول',
             createdAt: typeof r.createdAt === 'string' && r.createdAt ? r.createdAt : new Date().toISOString(),
           }))
       : [];
 
     const permissions = Array.isArray(obj.permissions)
-      ? obj.permissions.filter(
-          (p) =>
-            p &&
-            typeof p === 'object' &&
-            typeof p.id === 'string' &&
-            typeof p.studentId === 'string' &&
-            typeof p.classId === 'string'
-        )
+      ? obj.permissions
+          .filter(
+            (p) =>
+              p &&
+              typeof p === 'object' &&
+              typeof p.id === 'string' &&
+              typeof p.studentId === 'string' &&
+              typeof p.classId === 'string'
+          )
+          .map((p) => ({
+            ...p,
+            semester: p.semester === 'الثاني' ? 'الثاني' : 'الأول',
+          }))
       : [];
 
     return {
@@ -176,7 +181,7 @@ export function validateImportedData(raw: unknown): RegisterData | null {
     teacher: typeof obj.cover?.teacher === 'string' ? obj.cover.teacher : base.cover.teacher,
     principal: typeof obj.cover?.principal === 'string' ? obj.cover.principal : base.cover.principal,
     academicYear: typeof obj.cover?.academicYear === 'string' ? obj.cover.academicYear : base.cover.academicYear,
-    semester: typeof obj.cover?.semester === 'string' ? obj.cover.semester : base.cover.semester,
+    semester: obj.cover?.semester === 'الثاني' ? 'الثاني' : 'الأول',
     signatureName:
       typeof obj.cover?.signatureName === 'string' && obj.cover.signatureName.trim() !== 'سليمان علي'
         ? obj.cover.signatureName

@@ -4,6 +4,7 @@ import { BehaviorRecord, PermissionRecord, RegisterData } from '../types';
 
 import { buildReportText, exportCSV, exportStandaloneHTML } from '../exportUtils';
 import { CornerOrnament } from './CornerOrnament';
+import { DeveloperFooter } from './DeveloperFooter';
 import { ConfirmDialog } from './ConfirmDialog';
 
 interface ReportsViewProps {
@@ -52,12 +53,7 @@ export function ReportsView({
     return Array.from(set).filter(Boolean);
   }, [data.records, data.permissions, data.cover.academicYear]);
 
-  const semesterOptions = useMemo(() => {
-    const set = new Set<string>(['الأول', 'الثاني', 'الثالث', data.cover.semester]);
-    data.records.forEach((r) => r.semester && set.add(r.semester));
-    data.permissions.forEach((p) => p.semester && set.add(p.semester));
-    return Array.from(set).filter(Boolean);
-  }, [data.records, data.permissions, data.cover.semester]);
+  const semesterOptions = useMemo(() => ['الأول', 'الثاني'], []);
 
   const filteredRecords = useMemo(() => {
     if (kindFilter === 'permission') return [];
@@ -291,7 +287,7 @@ export function ReportsView({
           <button
             type="button"
             onClick={() => window.print()}
-            className="min-h-[48px] px-5 rounded-2xl bg-[var(--color-blush-deep)] text-sm font-bold text-white hover:bg-[#8C5763] inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+            className="min-h-[48px] px-5 rounded-2xl bg-[#1D6FD1] text-sm font-bold text-white hover:bg-[#165BB0] inline-flex items-center gap-2 whitespace-nowrap shrink-0"
           >
             <Printer className="h-4 w-4" />
             <span>طباعة التقرير</span>
@@ -300,7 +296,7 @@ export function ReportsView({
           <button
             type="button"
             onClick={handleCopyText}
-            className="min-h-[48px] px-4 rounded-2xl bg-[var(--color-sky-soft)] border border-[#CFDCE8] text-sm font-bold text-[var(--color-sky-deep)] hover:bg-[#E0EAF3] inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+            className="min-h-[48px] px-4 rounded-2xl bg-[var(--color-sky-soft)] border border-[#CFE0F5] text-sm font-bold text-[var(--color-sky-deep)] hover:bg-[#DCEBFE] inline-flex items-center gap-2 whitespace-nowrap shrink-0"
           >
             <Copy className="h-4 w-4" />
             <span>نسخ كنص</span>
@@ -340,7 +336,7 @@ export function ReportsView({
         <div className="relative z-10 space-y-6">
           {/* Soft Powder Pink & Champagne Header */}
           <header className="rounded-2xl bg-gradient-to-l from-[#F9EFF1] via-[#FBF4F0] to-[#F9F2E6] border border-[#EDDADF] px-5 py-6 text-center print-break-avoid">
-            <h2 className="font-serif-ar text-2xl sm:text-3xl font-bold text-[#7A545C]">
+            <h2 className="font-serif-ar text-2xl sm:text-3xl font-bold text-[#1D6FD1]">
               تقرير سجل السلوك الإلكتروني
             </h2>
             <div className="mx-auto my-3 h-px w-20 bg-[var(--color-gold)]/65" />
@@ -356,7 +352,7 @@ export function ReportsView({
 
           {/* Soft Summary Strip */}
           <div className="grid grid-cols-3 gap-3 print-break-avoid">
-            <div className="rounded-2xl border border-[#D5E2ED] bg-[var(--color-sky-soft)] p-3.5 text-center">
+            <div className="rounded-2xl border border-[#CFE0F5] bg-[var(--color-sky-soft)] p-3.5 text-center">
               <div className="text-xs font-semibold text-[var(--color-sky-deep)]">إيجابي</div>
               <div className="mt-1 font-serif-ar text-2xl sm:text-3xl font-bold text-[var(--color-sky-deep)] tabular-nums">
                 {posCount}
@@ -546,6 +542,10 @@ export function ReportsView({
                 {signatureName || 'اسم المعلمة'}
               </div>
               <div className="mx-auto mt-6 w-40 border-b border-dashed border-[var(--color-gold)]/55" />
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-[var(--color-border-soft)]">
+              <DeveloperFooter />
             </div>
           </footer>
         </div>

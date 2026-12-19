@@ -300,7 +300,7 @@ export function ReportsView({
           <button
             type="button"
             onClick={handleCopyText}
-            className="min-h-[48px] px-4 rounded-2xl bg-[var(--color-sage-soft)] border border-[#D4E4DA] text-sm font-bold text-[var(--color-sage-deep)] hover:bg-[#E1EFE6] inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+            className="min-h-[48px] px-4 rounded-2xl bg-[var(--color-sky-soft)] border border-[#CFDCE8] text-sm font-bold text-[var(--color-sky-deep)] hover:bg-[#E0EAF3] inline-flex items-center gap-2 whitespace-nowrap shrink-0"
           >
             <Copy className="h-4 w-4" />
             <span>نسخ كنص</span>
@@ -320,7 +320,7 @@ export function ReportsView({
             onClick={() => exportCSV(data)}
             className="min-h-[48px] px-4 rounded-2xl border border-[var(--color-border-hairline)] bg-white text-sm font-semibold text-[var(--color-ink-secondary)] hover:bg-[var(--color-surface-cream)] inline-flex items-center gap-2 whitespace-nowrap shrink-0"
           >
-            <FileSpreadsheet className="h-4 w-4 text-[var(--color-sage-deep)]" />
+            <FileSpreadsheet className="h-4 w-4 text-[var(--color-sky-deep)]" />
             <span>CSV / Excel</span>
           </button>
         </div>
@@ -356,9 +356,9 @@ export function ReportsView({
 
           {/* Soft Summary Strip */}
           <div className="grid grid-cols-3 gap-3 print-break-avoid">
-            <div className="rounded-2xl border border-[#DCE8E0] bg-[var(--color-sage-soft)] p-3.5 text-center">
-              <div className="text-xs font-semibold text-[var(--color-sage-deep)]">إيجابي</div>
-              <div className="mt-1 font-serif-ar text-2xl sm:text-3xl font-bold text-[var(--color-sage-deep)] tabular-nums">
+            <div className="rounded-2xl border border-[#D5E2ED] bg-[var(--color-sky-soft)] p-3.5 text-center">
+              <div className="text-xs font-semibold text-[var(--color-sky-deep)]">إيجابي</div>
+              <div className="mt-1 font-serif-ar text-2xl sm:text-3xl font-bold text-[var(--color-sky-deep)] tabular-nums">
                 {posCount}
               </div>
             </div>
@@ -425,7 +425,7 @@ export function ReportsView({
                           <td
                             className={`py-2.5 px-3 font-semibold whitespace-nowrap ${
                               r.type === 'positive'
-                                ? 'text-[var(--color-sage-deep)]'
+                                ? 'text-[var(--color-sky-deep)]'
                                 : 'text-[var(--color-peach-deep)]'
                             }`}
                           >

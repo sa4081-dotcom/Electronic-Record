@@ -167,7 +167,7 @@ export function OneTapRecordView({
         <button
           type="button"
           onClick={onGoToClasses}
-          className="mt-5 min-h-[50px] px-6 rounded-2xl bg-[var(--color-sage)] text-sm font-bold text-white hover:bg-[var(--color-sage-hover)]"
+          className="mt-5 min-h-[50px] px-6 rounded-2xl bg-[var(--color-sky)] text-sm font-bold text-white hover:bg-[var(--color-sky-hover)]"
         >
           إدارة الفصول والطلاب
         </button>
@@ -281,9 +281,9 @@ export function OneTapRecordView({
             ) : null}
           </section>
 
-          {/* Positive One-Tap Buttons (Calm Sage Green) */}
+          {/* Positive One-Tap Buttons (Calm Sky Blue) */}
           <section className="soft-card rounded-3xl p-4 sm:p-5">
-            <h2 className="font-serif-ar text-xl font-bold text-[var(--color-sage-deep)] mb-3">
+            <h2 className="font-serif-ar text-xl font-bold text-[var(--color-sky-deep)] mb-3">
               سلوك إيجابي
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -292,7 +292,7 @@ export function OneTapRecordView({
                   key={preset.id}
                   type="button"
                   onClick={() => handleTap(preset)}
-                  className="min-h-[64px] rounded-2xl bg-[var(--color-sage)] px-3 py-3 text-sm sm:text-[15px] font-bold text-white shadow-xs hover:bg-[var(--color-sage-hover)] active:scale-[0.97] transition-all text-center leading-snug"
+                  className="min-h-[64px] rounded-2xl bg-[var(--color-sky)] px-3 py-3 text-sm sm:text-[15px] font-bold text-white shadow-xs hover:bg-[var(--color-sky-hover)] active:scale-[0.97] transition-all text-center leading-snug"
                 >
                   {preset.label}
                 </button>

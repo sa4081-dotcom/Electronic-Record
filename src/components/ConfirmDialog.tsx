@@ -54,7 +54,7 @@ export function ConfirmDialog({
             className={`flex-1 min-h-[48px] rounded-2xl px-4 text-sm font-semibold text-white transition-colors whitespace-nowrap ${
               destructive
                 ? 'bg-[var(--color-peach)] hover:bg-[var(--color-peach-hover)]'
-                : 'bg-[var(--color-sage)] hover:bg-[var(--color-sage-hover)]'
+                : 'bg-[var(--color-sky)] hover:bg-[var(--color-sky-hover)]'
             }`}
           >
             {confirmLabel}

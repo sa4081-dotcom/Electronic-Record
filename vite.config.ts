@@ -5,42 +5,59 @@ import path from 'path';
 import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
-export default defineConfig(() => {
+export default defineConfig(({command}) => {
+  // Use GitHub Pages subpath base in production builds; serve at root in dev preview
+  const appBase = command === 'build' ? '/Electronic-Record/' : '/';
+
   return {
+    base: appBase,
+    build: {
+      outDir: 'dist',
+      assetsDir: 'assets',
+      emptyOutDir: true,
+    },
     plugins: [
       react(),
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
+        base: appBase,
+        includeAssets: [
+          'icon.svg',
+          'apple-touch-icon.png',
+          'pwa-192x192.png',
+          'pwa-512x512.png',
+          'pwa-maskable-512x512.png',
+        ],
         manifest: {
-          id: '/',
+          id: appBase,
           name: 'سجل سلوك إلكتروني',
           short_name: 'سجل السلوك',
-          description: 'سجل سلوك إلكتروني راقٍ وعملي يعمل محلياً بالكامل على الجوال والمتصفح مع دعم الإضافة للشاشة الرئيسية والطباعة.',
+          description:
+            'سجل سلوك إلكتروني راقٍ وعملي يعمل محلياً بالكامل على الجوال والمتصفح مع دعم الإضافة للشاشة الرئيسية والطباعة.',
           lang: 'ar',
           dir: 'rtl',
           theme_color: '#FBF7F3',
           background_color: '#FBF7F3',
           display: 'standalone',
           orientation: 'portrait-primary',
-          start_url: '/',
-          scope: '/',
+          start_url: appBase,
+          scope: appBase,
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: './pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: './pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: './pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
@@ -81,8 +98,7 @@ export default defineConfig(() => {
           ],
         },
         devOptions: {
-          enabled: true,
-          type: 'module',
+          enabled: false,
         },
       }),
       // Copies src/assets into dist/ so root-relative URLs like

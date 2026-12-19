@@ -156,7 +156,7 @@ export function SettingsView({
           className="flex w-full items-center justify-between min-h-[52px] rounded-2xl border border-[var(--color-border-hairline)] bg-white px-4 text-sm font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-cream)] transition-colors"
         >
           <span className="inline-flex items-center gap-2.5">
-            <FileSpreadsheet className="h-4 w-4 text-[var(--color-sage-deep)]" />
+            <FileSpreadsheet className="h-4 w-4 text-[var(--color-sky-deep)]" />
             <span>تصدير Excel (CSV)</span>
           </span>
         </button>

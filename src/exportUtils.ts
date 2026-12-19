@@ -151,7 +151,7 @@ export function exportStandaloneHTML(payload: ReportExportPayload) {
         <td>${escapeHTML(r.date)} <span style="color:#9C8D89;font-size:12px;">${escapeHTML(r.time)}</span></td>
         <td style="font-weight:600;">${escapeHTML(studentMap.get(r.studentId) || '—')}</td>
         <td>${escapeHTML(classMap.get(r.classId) || '—')}</td>
-        <td style="font-weight:600;color:${r.type === 'positive' ? '#4E755F' : '#9B5F51'};">${
+        <td style="font-weight:600;color:${r.type === 'positive' ? '#3E5F80' : '#9B5F51'};">${
         r.type === 'positive' ? 'إيجابي' : 'سلبي'
       }</td>
         <td>${escapeHTML(r.label)}</td>
@@ -183,7 +183,7 @@ export function exportStandaloneHTML(payload: ReportExportPayload) {
   * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   body { font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; margin: 0; background: #FBF7F3; color: #4A3F3D; line-height: 1.6; }
   .wrap { max-width: 900px; margin: 0 auto; padding: 24px 16px 48px; }
-  .print-btn { margin-bottom: 16px; background: #6F9B82; color: #FFF; border: 0; padding: 12px 24px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .print-btn { margin-bottom: 16px; background: #6B94BA; color: #FFF; border: 0; padding: 12px 24px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; }
   .report { position: relative; background: #FFFFFF; border: 1.5px solid #DFC9BE; border-radius: 20px; padding: 30px 26px; overflow: hidden; }
   .inner-frame { position: absolute; inset: 8px; border: 1px solid rgba(196,164,106,0.35); border-radius: 14px; pointer-events: none; }
   .corner { position: absolute; pointer-events: none; opacity: 0.9; }
@@ -230,7 +230,7 @@ export function exportStandaloneHTML(payload: ReportExportPayload) {
       </div>
     </div>
     <div class="stats">
-      <div class="stat" style="background:#EEF5F0;color:#4E755F;">إيجابي<strong>${posCount}</strong></div>
+      <div class="stat" style="background:#EDF3F8;color:#3E5F80;">إيجابي<strong>${posCount}</strong></div>
       <div class="stat" style="background:#F9F0EC;color:#9B5F51;">سلبي<strong>${negCount}</strong></div>
       <div class="stat" style="background:#F3EFF7;color:#6C5D88;">استئذان<strong>${permCount}</strong></div>
     </div>

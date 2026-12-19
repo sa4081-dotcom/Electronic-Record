@@ -48,11 +48,11 @@ export function DashboardView({ data, onNavigate }: DashboardViewProps) {
     <div className="space-y-6">
       {/* Today Summary Cards */}
       <div className="grid grid-cols-3 gap-3 sm:gap-4">
-        <div className="soft-card rounded-3xl p-4 sm:p-6 bg-gradient-to-b from-white to-[#F2F7F4]">
-          <div className="text-xs sm:text-sm font-semibold text-[var(--color-sage-deep)]">
+        <div className="soft-card rounded-3xl p-4 sm:p-6 bg-gradient-to-b from-white to-[#F1F6FA]">
+          <div className="text-xs sm:text-sm font-semibold text-[var(--color-sky-deep)]">
             إيجابي اليوم
           </div>
-          <div className="mt-2 font-serif-ar text-3xl sm:text-4xl font-bold text-[var(--color-sage-deep)] tabular-nums">
+          <div className="mt-2 font-serif-ar text-3xl sm:text-4xl font-bold text-[var(--color-sky-deep)] tabular-nums">
             {todayStats.pos}
           </div>
         </div>
@@ -81,7 +81,7 @@ export function DashboardView({ data, onNavigate }: DashboardViewProps) {
         <button
           type="button"
           onClick={() => onNavigate('record')}
-          className="min-h-[54px] rounded-2xl bg-[var(--color-sage)] px-5 text-sm sm:text-base font-bold text-white shadow-xs hover:bg-[var(--color-sage-hover)] active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+          className="min-h-[54px] rounded-2xl bg-[var(--color-sky)] px-5 text-sm sm:text-base font-bold text-white shadow-xs hover:bg-[var(--color-sky-hover)] active:scale-[0.99] transition-all flex items-center justify-center gap-2"
         >
           <Hand className="h-5 w-5" />
           <span>تسجيل سلوك</span>
@@ -145,7 +145,7 @@ export function DashboardView({ data, onNavigate }: DashboardViewProps) {
                         <div className="mt-1 flex items-center gap-2 flex-wrap text-sm">
                           <span
                             className={`font-semibold ${
-                              isPos ? 'text-[var(--color-sage-deep)]' : 'text-[var(--color-peach-deep)]'
+                              isPos ? 'text-[var(--color-sky-deep)]' : 'text-[var(--color-peach-deep)]'
                             }`}
                           >
                             {isPos ? 'إيجابي' : 'سلبي'}

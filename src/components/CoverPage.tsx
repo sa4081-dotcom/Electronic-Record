@@ -49,7 +49,7 @@ export function CoverPage({
                   <rect x="10" y="7" width="28" height="34" rx="4" stroke="currentColor" strokeWidth="2.2" />
                   <line x1="17" y1="7" x2="17" y2="41" stroke="#C4A46A" strokeWidth="2.2" />
                   <path d="M22 18h10M22 24h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeOpacity="0.45" />
-                  <path d="M22.5 31.5l2.8 2.8 5.2-5.2" stroke="#6F9B82" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M22.5 31.5l2.8 2.8 5.2-5.2" stroke="#6B94BA" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
 
@@ -157,7 +157,7 @@ export function CoverPage({
                 <button
                   type="button"
                   onClick={onEnter}
-                  className="w-full min-h-[54px] rounded-2xl bg-[var(--color-sage)] px-6 text-base font-bold text-white shadow-sm hover:bg-[var(--color-sage-hover)] active:scale-[0.99] transition-all flex items-center justify-center gap-2.5"
+                  className="w-full min-h-[54px] rounded-2xl bg-[var(--color-sky)] px-6 text-base font-bold text-white shadow-sm hover:bg-[var(--color-sky-hover)] active:scale-[0.99] transition-all flex items-center justify-center gap-2.5"
                 >
                   <span>الدخول إلى السجل</span>
                   <ArrowLeft className="h-5 w-5" />
@@ -178,6 +178,11 @@ export function CoverPage({
             </div>
           </div>
         </div>
+
+        <footer className="no-print mt-4 text-center text-[11px] leading-relaxed text-[var(--color-ink-muted)]">
+          <div>إعداد المطور سليمان محمودي</div>
+          <div>Developed by Sulaiman Mahmoudi · sa4081@gmail.com</div>
+        </footer>
       </div>
     </div>
   );

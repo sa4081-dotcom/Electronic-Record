@@ -162,7 +162,7 @@ export function ClassesView({
             <button
               type="button"
               onClick={() => setStudentModal({ mode: 'add', text: '' })}
-              className="min-h-[46px] flex-1 sm:flex-none px-4 rounded-2xl bg-[var(--color-sage)] text-sm font-bold text-white hover:bg-[var(--color-sage-hover)] transition-colors whitespace-nowrap inline-flex items-center justify-center gap-1.5"
+              className="min-h-[46px] flex-1 sm:flex-none px-4 rounded-2xl bg-[var(--color-sky)] text-sm font-bold text-white hover:bg-[var(--color-sky-hover)] transition-colors whitespace-nowrap inline-flex items-center justify-center gap-1.5"
             >
               <UserPlus className="h-4 w-4" />
               <span>إضافة طلاب</span>
@@ -181,7 +181,7 @@ export function ClassesView({
           <button
             type="button"
             onClick={() => setClassModal({ mode: 'add', name: '' })}
-            className="mt-5 min-h-[50px] px-6 rounded-2xl bg-[var(--color-sage)] text-sm font-bold text-white hover:bg-[var(--color-sage-hover)] inline-flex items-center gap-2"
+            className="mt-5 min-h-[50px] px-6 rounded-2xl bg-[var(--color-sky)] text-sm font-bold text-white hover:bg-[var(--color-sky-hover)] inline-flex items-center gap-2"
           >
             <FolderPlus className="h-4 w-4" />
             <span>إضافة فصل</span>
@@ -211,7 +211,7 @@ export function ClassesView({
                 <button
                   type="button"
                   onClick={() => setStudentModal({ mode: 'add', text: '' })}
-                  className="mt-5 min-h-[50px] px-6 rounded-2xl bg-[var(--color-sage)] text-sm font-bold text-white hover:bg-[var(--color-sage-hover)] inline-flex items-center gap-2"
+                  className="mt-5 min-h-[50px] px-6 rounded-2xl bg-[var(--color-sky)] text-sm font-bold text-white hover:bg-[var(--color-sky-hover)] inline-flex items-center gap-2"
                 >
                   <UserPlus className="h-4 w-4" />
                   <span>إضافة طلاب</span>
@@ -240,7 +240,7 @@ export function ClassesView({
                           {student.name}
                         </div>
                         <div className="mt-0.5 flex items-center gap-2 text-xs tabular-nums">
-                          <span className="text-[var(--color-sage-deep)] font-semibold">إيجابي {st.pos}</span>
+                          <span className="text-[var(--color-sky-deep)] font-semibold">إيجابي {st.pos}</span>
                           <span aria-hidden="true" className="text-[var(--color-ink-muted)]">·</span>
                           <span className="text-[var(--color-peach-deep)] font-semibold">سلبي {st.neg}</span>
                         </div>
@@ -251,7 +251,7 @@ export function ClassesView({
                       <button
                         type="button"
                         onClick={() => onOpenRecordForStudent(student)}
-                        className="min-h-[44px] px-3.5 rounded-xl bg-[var(--color-sage-soft)] text-[var(--color-sage-deep)] text-xs font-bold hover:bg-[#DFECE4] inline-flex items-center gap-1.5 whitespace-nowrap"
+                        className="min-h-[44px] px-3.5 rounded-xl bg-[var(--color-sky-soft)] text-[var(--color-sky-deep)] text-xs font-bold hover:bg-[#DCE7F1] inline-flex items-center gap-1.5 whitespace-nowrap"
                       >
                         <Hand className="h-3.5 w-3.5" />
                         <span>رصد</span>
@@ -318,7 +318,7 @@ export function ClassesView({
             />
             <button
               type="submit"
-              className="mt-5 w-full min-h-[52px] rounded-2xl bg-[var(--color-sage)] text-base font-bold text-white hover:bg-[var(--color-sage-hover)]"
+              className="mt-5 w-full min-h-[52px] rounded-2xl bg-[var(--color-sky)] text-base font-bold text-white hover:bg-[var(--color-sky-hover)]"
             >
               حفظ
             </button>
@@ -375,7 +375,7 @@ export function ClassesView({
             )}
             <button
               type="submit"
-              className="mt-5 w-full min-h-[52px] rounded-2xl bg-[var(--color-sage)] text-base font-bold text-white hover:bg-[var(--color-sage-hover)]"
+              className="mt-5 w-full min-h-[52px] rounded-2xl bg-[var(--color-sky)] text-base font-bold text-white hover:bg-[var(--color-sky-hover)]"
             >
               حفظ
             </button>

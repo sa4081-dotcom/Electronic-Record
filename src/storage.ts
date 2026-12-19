@@ -4,7 +4,7 @@ export const STORAGE_KEY = 'behavior_register_v2';
 const LEGACY_KEY = 'behavior_register_v1';
 
 export const DEFAULT_PRESETS: BehaviorPreset[] = [
-  // Positive (Sage green buttons)
+  // Positive (Calm sky blue buttons)
   { id: 'p-1', type: 'positive', label: 'مشاركة ممتازة' },
   { id: 'p-2', type: 'positive', label: 'التزام بالتعليمات' },
   { id: 'p-3', type: 'positive', label: 'تعاون مع الزملاء' },
@@ -64,42 +64,91 @@ export function createEmptyData(): RegisterData {
 
 export function loadRegisterData(): RegisterData {
   try {
+    if (typeof window === 'undefined' || !window.localStorage) {
+      return createEmptyData();
+    }
     const raw = window.localStorage.getItem(STORAGE_KEY) || window.localStorage.getItem(LEGACY_KEY);
     if (!raw) return createEmptyData();
-    const parsed = JSON.parse(raw) as Partial<RegisterData>;
-    const base = createEmptyData();
-    const cover = {
-      ...base.cover,
-      ...(parsed.cover || {}),
-    };
-    if (!cover.signatureName || cover.signatureName.trim() === 'سليمان علي') {
-      cover.signatureName = '';
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return createEmptyData();
     }
+    const obj = parsed as Partial<RegisterData>;
+    const base = createEmptyData();
+    const rawCover: Partial<RegisterData['cover']> =
+      obj.cover && typeof obj.cover === 'object' && !Array.isArray(obj.cover) ? obj.cover : {};
+    const cover = {
+      directorate: typeof rawCover.directorate === 'string' ? rawCover.directorate : base.cover.directorate,
+      school: typeof rawCover.school === 'string' ? rawCover.school : base.cover.school,
+      teacher: typeof rawCover.teacher === 'string' ? rawCover.teacher : base.cover.teacher,
+      principal: typeof rawCover.principal === 'string' ? rawCover.principal : base.cover.principal,
+      academicYear: typeof rawCover.academicYear === 'string' ? rawCover.academicYear : base.cover.academicYear,
+      semester: typeof rawCover.semester === 'string' ? rawCover.semester : base.cover.semester,
+      signatureName:
+        typeof rawCover.signatureName === 'string' && rawCover.signatureName.trim() !== 'سليمان علي'
+          ? rawCover.signatureName
+          : '',
+    };
 
-    const records = Array.isArray(parsed.records)
-      ? parsed.records.map((r) => ({
-          id: r.id,
-          studentId: r.studentId,
-          classId: r.classId,
-          type: r.type === 'negative' ? ('negative' as const) : ('positive' as const),
-          label: r.label || '',
-          note: r.note || '',
-          audioDataUrl: r.audioDataUrl,
-          date: r.date || getTodayISO(),
-          time: r.time || '08:00',
-          academicYear: r.academicYear || cover.academicYear,
-          semester: r.semester || cover.semester,
-          createdAt: r.createdAt || new Date().toISOString(),
-        }))
+    const classes = Array.isArray(obj.classes)
+      ? obj.classes.filter((c) => c && typeof c === 'object' && typeof c.id === 'string' && typeof c.name === 'string')
+      : [];
+
+    const students = Array.isArray(obj.students)
+      ? obj.students.filter(
+          (s) =>
+            s &&
+            typeof s === 'object' &&
+            typeof s.id === 'string' &&
+            typeof s.classId === 'string' &&
+            typeof s.name === 'string'
+        )
+      : [];
+
+    const records = Array.isArray(obj.records)
+      ? obj.records
+          .filter(
+            (r) =>
+              r &&
+              typeof r === 'object' &&
+              typeof r.id === 'string' &&
+              typeof r.studentId === 'string' &&
+              typeof r.classId === 'string'
+          )
+          .map((r) => ({
+            id: r.id,
+            studentId: r.studentId,
+            classId: r.classId,
+            type: r.type === 'negative' ? ('negative' as const) : ('positive' as const),
+            label: typeof r.label === 'string' ? r.label : '',
+            note: typeof r.note === 'string' ? r.note : '',
+            audioDataUrl: typeof r.audioDataUrl === 'string' ? r.audioDataUrl : undefined,
+            date: typeof r.date === 'string' && r.date ? r.date : getTodayISO(),
+            time: typeof r.time === 'string' && r.time ? r.time : '08:00',
+            academicYear: typeof r.academicYear === 'string' && r.academicYear ? r.academicYear : cover.academicYear,
+            semester: typeof r.semester === 'string' && r.semester ? r.semester : cover.semester,
+            createdAt: typeof r.createdAt === 'string' && r.createdAt ? r.createdAt : new Date().toISOString(),
+          }))
+      : [];
+
+    const permissions = Array.isArray(obj.permissions)
+      ? obj.permissions.filter(
+          (p) =>
+            p &&
+            typeof p === 'object' &&
+            typeof p.id === 'string' &&
+            typeof p.studentId === 'string' &&
+            typeof p.classId === 'string'
+        )
       : [];
 
     return {
       version: 2,
       cover,
-      classes: Array.isArray(parsed.classes) ? parsed.classes : [],
-      students: Array.isArray(parsed.students) ? parsed.students : [],
+      classes,
+      students,
       records,
-      permissions: Array.isArray(parsed.permissions) ? parsed.permissions : [],
+      permissions,
       presets: DEFAULT_PRESETS,
     };
   } catch {

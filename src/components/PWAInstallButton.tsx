@@ -79,7 +79,7 @@ export function PWAInstallButton({ variant = 'cover' }: PWAInstallButtonProps) {
                 </div>
               </div>
               <div className="flex items-center gap-3 py-2.5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-sage-soft)] text-[var(--color-sage-deep)]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-sky-soft)] text-[var(--color-sky-deep)]">
                   <PlusSquare className="h-5 w-5" />
                 </div>
                 <div className="text-sm font-semibold text-[var(--color-ink)]">
@@ -91,7 +91,7 @@ export function PWAInstallButton({ variant = 'cover' }: PWAInstallButtonProps) {
             <button
               type="button"
               onClick={() => setShowIOSModal(false)}
-              className="mt-6 w-full min-h-[48px] rounded-2xl bg-[var(--color-sage)] text-sm font-semibold text-white hover:bg-[var(--color-sage-hover)] transition-colors"
+              className="mt-6 w-full min-h-[48px] rounded-2xl bg-[var(--color-sky)] text-sm font-semibold text-white hover:bg-[var(--color-sky-hover)] transition-colors"
             >
               تم
             </button>

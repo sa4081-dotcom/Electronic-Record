@@ -83,7 +83,6 @@ export function ReportsView({
   const posCount = filteredRecords.filter((r) => r.type === 'positive').length;
   const negCount = filteredRecords.filter((r) => r.type === 'negative').length;
   const permCount = filteredPermissions.length;
-  const signatureName = data.cover.signatureName.trim();
 
   const hasFilters =
     classFilter !== 'all' ||
@@ -528,20 +527,10 @@ export function ReportsView({
             ) : null
           ) : null}
 
-          {/* Framed Teacher Signature Box */}
+          {/* Simple Plain Teacher Signature Line */}
           <footer className="pt-4 print-break-avoid">
-            <div className="mx-auto max-w-sm rounded-2xl border border-[#DFC9BE] bg-gradient-to-b from-[#FCF8F5] to-[#FBF3F4]/60 px-6 py-5 text-center">
-              <div className="text-xs font-semibold text-[var(--color-gold-deep)]">
-                توقيع المعلمة
-              </div>
-              <div
-                className={`mt-1.5 font-serif-ar text-2xl sm:text-3xl font-bold ${
-                  signatureName ? 'text-[#6E5056]' : 'text-[#6E5056]/40'
-                }`}
-              >
-                {signatureName || 'اسم المعلمة'}
-              </div>
-              <div className="mx-auto mt-6 w-40 border-b border-dashed border-[var(--color-gold)]/55" />
+            <div className="pt-2 text-center text-sm sm:text-base font-semibold text-[#0F4C8C]">
+              توقيع المعلمة: .................
             </div>
 
             <div className="mt-6 pt-4 border-t border-[var(--color-border-soft)]">

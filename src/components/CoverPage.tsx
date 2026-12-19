@@ -25,9 +25,9 @@ export function CoverPage({
   onEnter,
 }: CoverPageProps) {
   return (
-    <div className="min-h-[100dvh] flex flex-col justify-center px-4 py-6 sm:px-8 sm:py-10 pt-safe pb-safe">
-      <div className="w-full max-w-2xl mx-auto">
-        <div className="report-frame relative overflow-hidden rounded-[28px] bg-[var(--color-surface)] border border-[#DFC9BE] shadow-[0_12px_40px_rgba(115,100,97,0.07)] p-6 sm:p-11">
+    <div className="cover-print-root min-h-[100dvh] flex flex-col justify-center px-4 py-6 sm:px-8 sm:py-10 pt-safe pb-safe">
+      <div className="cover-print-wrap w-full max-w-2xl mx-auto">
+        <div className="report-frame cover-print-card relative overflow-hidden rounded-[28px] bg-[var(--color-surface)] border border-[#DFC9BE] shadow-[0_12px_40px_rgba(115,100,97,0.07)] p-6 sm:p-10">
           {/* Delicate inner gold hairline frame */}
           <div className="pointer-events-none absolute inset-2.5 rounded-[20px] border border-[var(--color-gold)]/30" />
 
@@ -38,8 +38,8 @@ export function CoverPage({
           <CornerOrnament position="bottom-left" />
 
           <div className="relative z-10">
-            {/* Soft Blush & Champagne Header */}
-            <div className="rounded-2xl bg-gradient-to-l from-[#EAF3FF] via-[#F9EFF1]/70 to-[#F9F2E6] border border-[#CFE0F5] px-5 py-7 sm:py-8 text-center">
+            {/* Soft Sky, Blush & Champagne Header */}
+            <div className="cover-print-header rounded-2xl bg-gradient-to-l from-[#EAF3FF] via-[#F9EFF1]/70 to-[#F9F2E6] border border-[#CFE0F5] px-5 py-7 sm:py-8 text-center">
               <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/90 border border-[#5BA8E8]/40 shadow-xs">
                 <svg
                   className="h-8 w-8 text-[#0F4C8C]"
@@ -61,7 +61,7 @@ export function CoverPage({
             </div>
 
             {/* Editable Fields */}
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 px-1">
+            <div className="cover-print-fields mt-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 px-1">
               <CoverField
                 id="cover-directorate"
                 label="الإدارة"
@@ -124,27 +124,9 @@ export function CoverPage({
               </div>
             </div>
 
-            {/* Bottom Teacher Signature Box */}
-            <div className="mt-9 pt-6 border-t border-[var(--color-border-soft)] flex flex-col items-center">
-              <div className="w-full max-w-md rounded-2xl border border-[#E5CECA] bg-gradient-to-b from-[#FCF8F5] to-[#FBF3F4]/60 px-6 py-5 text-center print-break-avoid">
-                <label
-                  htmlFor="cover-signature"
-                  className="block text-xs font-semibold text-[var(--color-gold-deep)] tracking-wide"
-                >
-                  توقيع المعلمة
-                </label>
-                <input
-                  id="cover-signature"
-                  type="text"
-                  value={cover.signatureName}
-                  placeholder="اسم المعلمة"
-                  onChange={(e) => onChangeCover({ signatureName: e.target.value })}
-                  className="mt-2 w-full bg-transparent text-center font-serif-ar text-2xl sm:text-3xl font-bold text-[#6E5056] placeholder:text-[#6E5056]/40 focus:outline-none"
-                />
-                <div className="mx-auto mt-5 w-48 border-b border-dashed border-[var(--color-gold)]/55" />
-              </div>
-
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm text-[var(--color-ink-muted)] tabular-nums">
+            {/* Stats & Action Buttons (screen only) */}
+            <div className="no-print mt-7 pt-5 border-t border-[var(--color-border-soft)] flex flex-col items-center">
+              <div className="flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm text-[var(--color-ink-muted)] tabular-nums">
                 <span>{classCount} فصول</span>
                 <span aria-hidden="true">·</span>
                 <span>{studentCount} طالب</span>
@@ -154,7 +136,7 @@ export function CoverPage({
                 <span>{permissionCount} استئذان</span>
               </div>
 
-              <div className="no-print mt-6 w-full flex flex-col gap-3">
+              <div className="mt-5 w-full flex flex-col gap-3">
                 <button
                   type="button"
                   onClick={onEnter}
@@ -177,10 +159,15 @@ export function CoverPage({
                 </div>
               </div>
             </div>
+
+            {/* Print-inside footer so cover + developer footer stay on 1 single A4 page */}
+            <div className="cover-print-footer print-only mt-8 pt-4 border-t border-[var(--color-border-soft)]">
+              <DeveloperFooter />
+            </div>
           </div>
         </div>
 
-        <DeveloperFooter className="mt-5" />
+        <DeveloperFooter className="no-print mt-5" />
       </div>
     </div>
   );

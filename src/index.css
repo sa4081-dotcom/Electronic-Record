@@ -141,6 +141,8 @@
   html, body {
     background: #FFFFFF !important;
     font-size: 11pt;
+    min-height: auto !important;
+    height: auto !important;
   }
 
   .no-print {
@@ -160,6 +162,42 @@
   .report-frame {
     box-shadow: none !important;
     margin: 0 !important;
+  }
+
+  .cover-print-root {
+    min-height: auto !important;
+    height: auto !important;
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .cover-print-wrap {
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .cover-print-card {
+    padding: 14mm 12mm 10mm !important;
+    border-radius: 18px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .cover-print-header {
+    padding: 18px 16px !important;
+  }
+
+  .cover-print-fields {
+    margin-top: 22px !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px 26px !important;
+  }
+
+  .cover-print-footer {
+    margin-top: 28px !important;
+    padding-top: 12px !important;
   }
 
   .print-break-avoid {

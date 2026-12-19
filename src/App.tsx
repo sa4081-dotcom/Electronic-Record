@@ -302,7 +302,7 @@ export default function App() {
       : 'الإعدادات';
 
   return (
-    <div className="min-h-[100dvh] bg-[var(--color-canvas)] text-[var(--color-ink)]">
+    <div className="min-h-[100dvh] print:min-h-0 bg-[var(--color-canvas)] text-[var(--color-ink)]">
       {view === 'cover' ? (
         <CoverPage
           cover={data.cover}
@@ -314,7 +314,7 @@ export default function App() {
           onEnter={() => setView('dashboard')}
         />
       ) : (
-        <div className="min-h-[100dvh] flex flex-col">
+        <div className="min-h-[100dvh] print:min-h-0 flex flex-col">
           {/* Calm Top Bar */}
           <header className="no-print sticky top-0 z-30 border-b border-[var(--color-border-hairline)] bg-[var(--color-surface)]/95 backdrop-blur-md pt-safe">
             <div className="mx-auto flex h-14 md:h-16 max-w-6xl items-center justify-between gap-4 md:gap-8 px-4 sm:px-6">

@@ -23,7 +23,7 @@ interface SettingsViewProps {
 
 export function SettingsView({
   data,
-  onChangeCover,
+  onChangeCover: _onChangeCover,
   onImportData,
   onResetAll,
   onNotify,
@@ -85,43 +85,6 @@ export function SettingsView({
 
   return (
     <div className="space-y-6 max-w-2xl">
-      {/* Signature Name Setting */}
-      <section className="soft-card rounded-3xl p-5 sm:p-6 space-y-4">
-        <h2 className="font-serif-ar text-xl font-bold text-[var(--color-gold-deep)]">
-          توقيع المعلمة
-        </h2>
-
-        <div>
-          <label
-            htmlFor="setting-signature-name"
-            className="block text-xs font-semibold text-[var(--color-ink-muted)] mb-1.5"
-          >
-            اسم التوقيع (يظهر في الغلاف والتقارير)
-          </label>
-          <input
-            id="setting-signature-name"
-            type="text"
-            value={data.cover.signatureName}
-            placeholder="اسم المعلمة"
-            onChange={(e) => onChangeCover({ signatureName: e.target.value })}
-            className="w-full min-h-[52px] rounded-2xl border border-[var(--color-border-hairline)] bg-[var(--color-canvas)] px-4 text-base font-bold text-[var(--color-ink)] focus:border-[var(--color-gold)] focus:outline-none"
-          />
-        </div>
-
-        <div className="rounded-2xl border border-[#E6CFCB] bg-gradient-to-b from-[#FCF8F5] to-[#FBF3F4]/60 px-5 py-4 text-center">
-          <div className="text-[11px] font-semibold text-[var(--color-gold-deep)]">
-            توقيع المعلمة
-          </div>
-          <div
-            className={`mt-1 font-serif-ar text-2xl font-bold ${
-              data.cover.signatureName.trim() ? 'text-[#6E5056]' : 'text-[#6E5056]/40'
-            }`}
-          >
-            {data.cover.signatureName.trim() || 'اسم المعلمة'}
-          </div>
-        </div>
-      </section>
-
       {/* Local Backup & Export */}
       <section className="soft-card rounded-3xl p-5 sm:p-6 space-y-3">
         <h2 className="font-serif-ar text-xl font-bold text-[var(--color-gold-deep)] mb-1">

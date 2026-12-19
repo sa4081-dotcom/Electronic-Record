@@ -91,7 +91,7 @@ export function buildReportText(payload: ReportExportPayload): string {
   }
 
   lines.push(
-    `توقيع المعلمة: ${cover.signatureName.trim() || '....................'}`,
+    'توقيع المعلمة: .................',
     '',
     'إعداد المطور سليمان المحمودي',
     'Developed by Sulaiman Al-Mahmoudi',
@@ -209,8 +209,7 @@ export function exportStandaloneHTML(payload: ReportExportPayload) {
   th { background: #F9EFF1; color: #75535B; padding: 10px 8px; text-align: right; border-bottom: 1px solid #E7D4D8; }
   td { padding: 9px 8px; border-bottom: 1px solid #F0E6DD; text-align: right; }
   tbody tr:nth-child(even) { background: #FAF4EE; }
-  .sig-box { margin-top: 28px; border: 1px solid #CFE0F5; background: #EAF3FF; border-radius: 14px; padding: 18px 24px; max-width: 340px; text-align: center; }
-  .sig-name { font-family: Georgia, serif; font-size: 24px; color: #6B5357; margin-top: 6px; }
+  .sig-line { margin-top: 26px; text-align: center; font-size: 15px; font-weight: 600; color: #0F4C8C; }
   @media print { body { background: #FFF; } .print-btn { display: none; } .wrap { padding: 0; max-width: 100%; } }
 </style>
 </head>
@@ -254,10 +253,7 @@ export function exportStandaloneHTML(payload: ReportExportPayload) {
     </table>`
         : ''
     }
-    <div class="sig-box">
-      <div style="font-size:13px;color:#8A7773;">توقيع المعلمة:</div>
-      <div class="sig-name">${escapeHTML(cover.signatureName.trim() || 'اسم المعلمة')}</div>
-    </div>
+    <div class="sig-line">توقيع المعلمة: .................</div>
     <div style="margin-top:24px;padding-top:14px;border-top:1px solid #EFE6DE;text-align:center;font-size:12px;line-height:1.7;color:#4A3F3D;">
       <div style="font-weight:600;">إعداد المطور سليمان المحمودي</div>
       <div>Developed by Sulaiman Al-Mahmoudi</div>

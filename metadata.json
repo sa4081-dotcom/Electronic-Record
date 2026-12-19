@@ -1,0 +1,6 @@
+{
+  "name": "سجل سلوك إلكتروني",
+  "description": "سجل سلوك إلكتروني مدرسي يعمل محلياً بالكامل على الجوال والمتصفح مع دعم الإضافة للشاشة الرئيسية والطباعة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Amiri", Georgia, serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+
+  /* Warm Early-Childhood Educator Palette */
+  --color-canvas: #FBF7F3;
+  --color-surface: #FFFFFF;
+  --color-surface-cream: #F6EFE9;
+  --color-border-hairline: #E8DDD4;
+  --color-border-soft: #EFE6DE;
+
+  --color-ink: #4A3F3D;
+  --color-ink-secondary: #736461;
+  --color-ink-muted: #9C8D89;
+
+  --color-blush: #E4C2C7;
+  --color-blush-soft: #F9EFF1;
+  --color-blush-deep: #9F6672;
+
+  --color-sage: #6F9B82;
+  --color-sage-hover: #5E876F;
+  --color-sage-soft: #EEF5F0;
+  --color-sage-deep: #4E755F;
+
+  --color-peach: #C98E80;
+  --color-peach-hover: #B87B6D;
+  --color-peach-soft: #F9F0EC;
+  --color-peach-deep: #9B5F51;
+
+  --color-lavender: #9B8CB5;
+  --color-lavender-hover: #8777A2;
+  --color-lavender-soft: #F3EFF7;
+  --color-lavender-deep: #6C5D88;
+
+  --color-beige: #E7DBD0;
+  --color-gold: #C4A46A;
+  --color-gold-soft: #F8F2E5;
+  --color-gold-deep: #9B7D46;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+  }
+
+  input, select, textarea {
+    font-size: 16px;
+  }
+}
+
+.font-serif-ar {
+  font-family: var(--font-display);
+}
+
+.soft-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-hairline);
+  box-shadow: 0 6px 24px rgba(115, 100, 97, 0.05);
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-sheet-up {
+  animation: sheet-up 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-fade-in {
+  animation: fade-in 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Preserve exact luxury blush/gold/cream colors & delicate frames when printing */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    font-size: 11pt;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .report-frame {
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

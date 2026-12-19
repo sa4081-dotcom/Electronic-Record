@@ -93,8 +93,8 @@ export function buildReportText(payload: ReportExportPayload): string {
   lines.push(
     `توقيع المعلمة: ${cover.signatureName.trim() || '....................'}`,
     '',
-    'إعداد المطور سليمان محمودي',
-    'Developed by Sulaiman Mahmoudi',
+    'إعداد المطور سليمان المحمودي',
+    'Developed by Sulaiman Al-Mahmoudi',
     'sa4081@gmail.com'
   );
   return lines.join('\n');
@@ -157,7 +157,7 @@ export function exportStandaloneHTML(payload: ReportExportPayload) {
         <td>${escapeHTML(r.date)} <span style="color:#9C8D89;font-size:12px;">${escapeHTML(r.time)}</span></td>
         <td style="font-weight:600;">${escapeHTML(studentMap.get(r.studentId) || '—')}</td>
         <td>${escapeHTML(classMap.get(r.classId) || '—')}</td>
-        <td style="font-weight:600;color:${r.type === 'positive' ? '#144B91' : '#9B5F51'};">${
+        <td style="font-weight:600;color:${r.type === 'positive' ? '#0F4C8C' : '#9B5F51'};">${
         r.type === 'positive' ? 'إيجابي' : 'سلبي'
       }</td>
         <td>${escapeHTML(r.label)}</td>
@@ -187,7 +187,7 @@ export function exportStandaloneHTML(payload: ReportExportPayload) {
 <title>تقرير سجل السلوك - ${escapeHTML(cover.school || getTodayISO())}</title>
 <style>
   * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; margin: 0; background: #EAF3FF; color: #4A3F3D; line-height: 1.6; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; margin: 0; background: #FAF6F1; color: #4A3F3D; line-height: 1.6; }
   .wrap { max-width: 900px; margin: 0 auto; padding: 24px 16px 48px; }
   .print-btn { margin-bottom: 16px; background: #1D6FD1; color: #FFF; border: 0; padding: 12px 24px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; }
   .report { position: relative; background: #FFFFFF; border: 1.5px solid #DFC9BE; border-radius: 20px; padding: 30px 26px; overflow: hidden; }
@@ -197,14 +197,14 @@ export function exportStandaloneHTML(payload: ReportExportPayload) {
   .c-tl { top: 8px; left: 8px; }
   .c-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
   .c-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
-  .hero { background: linear-gradient(135deg, #F9EFF1 0%, #FAF3E8 100%); border: 1px solid #EBD7D9; border-radius: 14px; padding: 22px 20px; text-align: center; margin-bottom: 22px; }
-  .hero h1 { margin: 0; font-size: 26px; color: #1D6FD1; font-family: Georgia, serif; }
-  .gold-line { width: 72px; height: 1px; background: #C4A46A; margin: 12px auto; opacity: 0.7; }
+  .hero { background: linear-gradient(135deg, #EAF3FF 0%, #F9EFF1 55%, #FAF3E8 100%); border: 1px solid #C8DCF5; border-radius: 14px; padding: 22px 20px; text-align: center; margin-bottom: 22px; }
+  .hero h1 { margin: 0; font-size: 26px; color: #0F4C8C; font-family: Georgia, serif; }
+  .gold-line { width: 72px; height: 2px; background: linear-gradient(90deg, #5BA8E8, #C4A46A); margin: 12px auto; opacity: 0.85; border-radius: 2px; }
   .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px 16px; font-size: 13px; color: #6B5B57; }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
   .stat { border-radius: 12px; padding: 12px; text-align: center; border: 1px solid #EAE0D7; }
   .stat strong { display: block; font-size: 22px; margin-top: 2px; }
-  h2 { font-family: Georgia, serif; font-size: 18px; color: #9B7D46; border-bottom: 1px solid #EFE4DA; padding-bottom: 6px; margin: 22px 0 12px; }
+  h2 { font-family: Georgia, serif; font-size: 18px; color: #0F4C8C; border-bottom: 1.5px solid #5BA8E8; padding-bottom: 6px; margin: 22px 0 12px; }
   table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   th { background: #F9EFF1; color: #75535B; padding: 10px 8px; text-align: right; border-bottom: 1px solid #E7D4D8; }
   td { padding: 9px 8px; border-bottom: 1px solid #F0E6DD; text-align: right; }
@@ -236,7 +236,7 @@ export function exportStandaloneHTML(payload: ReportExportPayload) {
       </div>
     </div>
     <div class="stats">
-      <div class="stat" style="background:#EAF3FF;color:#144B91;">إيجابي<strong>${posCount}</strong></div>
+      <div class="stat" style="background:#EAF3FF;color:#0F4C8C;border-color:#5BA8E8;">إيجابي<strong>${posCount}</strong></div>
       <div class="stat" style="background:#F9F0EC;color:#9B5F51;">سلبي<strong>${negCount}</strong></div>
       <div class="stat" style="background:#F3EFF7;color:#6C5D88;">استئذان<strong>${permCount}</strong></div>
     </div>
@@ -259,9 +259,9 @@ export function exportStandaloneHTML(payload: ReportExportPayload) {
       <div class="sig-name">${escapeHTML(cover.signatureName.trim() || 'اسم المعلمة')}</div>
     </div>
     <div style="margin-top:24px;padding-top:14px;border-top:1px solid #EFE6DE;text-align:center;font-size:12px;line-height:1.7;color:#4A3F3D;">
-      <div style="font-weight:600;">إعداد المطور سليمان محمودي</div>
-      <div>Developed by Sulaiman Mahmoudi</div>
-      <div dir="ltr" style="color:#1D6FD1;font-weight:500;">sa4081@gmail.com</div>
+      <div style="font-weight:600;">إعداد المطور سليمان المحمودي</div>
+      <div>Developed by Sulaiman Al-Mahmoudi</div>
+      <div dir="ltr" style="color:#0F4C8C;font-weight:500;">sa4081@gmail.com</div>
     </div>
   </div>
 </div>

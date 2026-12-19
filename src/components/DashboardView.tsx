@@ -48,7 +48,7 @@ export function DashboardView({ data, onNavigate }: DashboardViewProps) {
     <div className="space-y-6">
       {/* Today Summary Cards */}
       <div className="grid grid-cols-3 gap-3 sm:gap-4">
-        <div className="soft-card rounded-3xl p-4 sm:p-6 bg-gradient-to-b from-white to-[#F1F6FA]">
+        <div className="soft-card rounded-3xl p-4 sm:p-6 bg-gradient-to-b from-white to-[#EAF3FF]">
           <div className="text-xs sm:text-sm font-semibold text-[var(--color-sky-deep)]">
             إيجابي اليوم
           </div>

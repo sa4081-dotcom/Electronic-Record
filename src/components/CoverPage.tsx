@@ -39,25 +39,25 @@ export function CoverPage({
 
           <div className="relative z-10">
             {/* Soft Blush & Champagne Header */}
-            <div className="rounded-2xl bg-gradient-to-l from-[#F9EFF1] via-[#FBF4F0] to-[#F9F2E6] border border-[#EDDADF] px-5 py-7 sm:py-8 text-center">
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/85 border border-[var(--color-gold)]/30 shadow-xs">
+            <div className="rounded-2xl bg-gradient-to-l from-[#EAF3FF] via-[#F9EFF1]/70 to-[#F9F2E6] border border-[#CFE0F5] px-5 py-7 sm:py-8 text-center">
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/90 border border-[#5BA8E8]/40 shadow-xs">
                 <svg
-                  className="h-8 w-8 text-[var(--color-blush-deep)]"
+                  className="h-8 w-8 text-[#0F4C8C]"
                   viewBox="0 0 48 48"
                   fill="none"
                   aria-hidden="true"
                 >
                   <rect x="10" y="7" width="28" height="34" rx="4" stroke="currentColor" strokeWidth="2.2" />
                   <line x1="17" y1="7" x2="17" y2="41" stroke="#C4A46A" strokeWidth="2.2" />
-                  <path d="M22 18h10M22 24h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeOpacity="0.45" />
+                  <path d="M22 18h10M22 24h10" stroke="#5BA8E8" strokeWidth="2" strokeLinecap="round" strokeOpacity="0.65" />
                   <path d="M22.5 31.5l2.8 2.8 5.2-5.2" stroke="#1D6FD1" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
 
-              <h1 className="font-serif-ar text-3xl sm:text-4xl font-bold text-[#1D6FD1]">
+              <h1 className="font-serif-ar text-3xl sm:text-4xl font-bold text-[#0F4C8C]">
                 سجل سلوك إلكتروني
               </h1>
-              <div className="mx-auto mt-3 h-px w-24 bg-[var(--color-gold)]/60" />
+              <div className="mx-auto mt-3 h-[2px] w-24 rounded-full bg-gradient-to-r from-[#5BA8E8] via-[#1D6FD1] to-[#C4A46A]/70" />
             </div>
 
             {/* Editable Fields */}
@@ -112,8 +112,8 @@ export function CoverPage({
                         onClick={() => onChangeCover({ semester: sem })}
                         className={`min-h-[42px] rounded-xl text-sm font-semibold transition-colors whitespace-nowrap ${
                           active
-                            ? 'bg-white text-[var(--color-blush-deep)] shadow-xs'
-                            : 'text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]'
+                            ? 'bg-[#1D6FD1] text-white shadow-xs'
+                            : 'text-[var(--color-ink-secondary)] hover:text-[#0F4C8C]'
                         }`}
                       >
                         {sem}

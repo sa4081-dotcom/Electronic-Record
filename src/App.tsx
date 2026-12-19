@@ -322,7 +322,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setView('cover')}
-                className="font-serif-ar text-lg sm:text-xl font-bold text-[#1D6FD1] whitespace-nowrap shrink-0"
+                className="font-serif-ar text-lg sm:text-xl font-bold text-[#0F4C8C] whitespace-nowrap shrink-0"
               >
                 سجل سلوك إلكتروني
               </button>
@@ -338,7 +338,7 @@ export default function App() {
                       onClick={() => setView(item.id)}
                       className={`py-2 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
                         active
-                          ? 'border-[#1D6FD1] text-[#1D6FD1]'
+                          ? 'border-[#5BA8E8] text-[#1D6FD1]'
                           : 'border-transparent text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]'
                       }`}
                     >
@@ -384,7 +384,7 @@ export default function App() {
 
           {/* Main Content */}
           <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 pb-24 md:pb-12">
-            <h1 className="no-print font-serif-ar text-2xl sm:text-3xl font-bold text-[#1D6FD1] mb-5">
+            <h1 className="no-print font-serif-ar text-2xl sm:text-3xl font-bold text-[#0F4C8C] mb-5">
               {activeTitle}
             </h1>
 

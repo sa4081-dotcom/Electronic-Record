@@ -4,12 +4,12 @@
   --font-display: "Amiri", Georgia, serif;
   --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
 
-  /* Warm Early-Childhood Educator Palette */
-  --color-canvas: #EAF3FF;
+  /* Warm Early-Childhood Educator Palette with Refined Royal Blue */
+  --color-canvas: #FAF6F1;
   --color-surface: #FFFFFF;
-  --color-surface-cream: #F3F8FF;
-  --color-border-hairline: #CFE0F5;
-  --color-border-soft: #E1ECFB;
+  --color-surface-cream: #F6F1EA;
+  --color-border-hairline: #E6DDD3;
+  --color-border-soft: #EFE7DE;
 
   --color-ink: #4A3F3D;
   --color-ink-secondary: #736461;
@@ -20,9 +20,10 @@
   --color-blush-deep: #9F6672;
 
   --color-sky: #1D6FD1;
-  --color-sky-hover: #165BB0;
+  --color-sky-hover: #175EB3;
   --color-sky-soft: #EAF3FF;
-  --color-sky-deep: #144B91;
+  --color-sky-accent: #5BA8E8;
+  --color-sky-deep: #0F4C8C;
 
   --color-peach: #C98E80;
   --color-peach-hover: #B87B6D;

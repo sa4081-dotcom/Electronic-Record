@@ -287,7 +287,7 @@ export function ReportsView({
           <button
             type="button"
             onClick={() => window.print()}
-            className="min-h-[48px] px-5 rounded-2xl bg-[#1D6FD1] text-sm font-bold text-white hover:bg-[#165BB0] inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+            className="min-h-[48px] px-5 rounded-2xl bg-[#1D6FD1] text-sm font-bold text-white hover:bg-[#175EB3] inline-flex items-center gap-2 whitespace-nowrap shrink-0"
           >
             <Printer className="h-4 w-4" />
             <span>طباعة التقرير</span>
@@ -334,12 +334,12 @@ export function ReportsView({
         <CornerOrnament position="bottom-left" />
 
         <div className="relative z-10 space-y-6">
-          {/* Soft Powder Pink & Champagne Header */}
-          <header className="rounded-2xl bg-gradient-to-l from-[#F9EFF1] via-[#FBF4F0] to-[#F9F2E6] border border-[#EDDADF] px-5 py-6 text-center print-break-avoid">
-            <h2 className="font-serif-ar text-2xl sm:text-3xl font-bold text-[#1D6FD1]">
+          {/* Soft Sky, Powder Pink & Champagne Header */}
+          <header className="rounded-2xl bg-gradient-to-l from-[#EAF3FF] via-[#F9EFF1]/70 to-[#F9F2E6] border border-[#CFE0F5] px-5 py-6 text-center print-break-avoid">
+            <h2 className="font-serif-ar text-2xl sm:text-3xl font-bold text-[#0F4C8C]">
               تقرير سجل السلوك الإلكتروني
             </h2>
-            <div className="mx-auto my-3 h-px w-20 bg-[var(--color-gold)]/65" />
+            <div className="mx-auto my-3 h-[2px] w-20 rounded-full bg-gradient-to-r from-[#5BA8E8] via-[#1D6FD1] to-[#C4A46A]/70" />
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2 text-xs sm:text-sm text-[var(--color-ink-secondary)]">
               <div>الإدارة: <strong className="text-[var(--color-ink)]">{data.cover.directorate || '—'}</strong></div>
               <div>المدرسة: <strong className="text-[var(--color-ink)]">{data.cover.school || '—'}</strong></div>
@@ -352,7 +352,7 @@ export function ReportsView({
 
           {/* Soft Summary Strip */}
           <div className="grid grid-cols-3 gap-3 print-break-avoid">
-            <div className="rounded-2xl border border-[#CFE0F5] bg-[var(--color-sky-soft)] p-3.5 text-center">
+            <div className="rounded-2xl border border-[#5BA8E8]/55 bg-[var(--color-sky-soft)] p-3.5 text-center">
               <div className="text-xs font-semibold text-[var(--color-sky-deep)]">إيجابي</div>
               <div className="mt-1 font-serif-ar text-2xl sm:text-3xl font-bold text-[var(--color-sky-deep)] tabular-nums">
                 {posCount}

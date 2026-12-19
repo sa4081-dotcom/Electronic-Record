@@ -1,6 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { registerSW } from 'virtual:pwa-register';
 import App from './App.tsx';
 import './index.css';
 
@@ -45,17 +44,16 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryS
 
 if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
   if (import.meta.env.DEV) {
-    // Clear any stale dev service worker that could intercept preview navigation
     navigator.serviceWorker
       .getRegistrations()
       .then((regs) => Promise.all(regs.map((r) => r.unregister())))
       .catch(() => {});
   } else {
-    try {
-      registerSW({ immediate: true });
-    } catch {
-      // Never block app boot if service worker registration fails
-    }
+    import('virtual:pwa-register')
+      .then(({ registerSW }) => {
+        registerSW({ immediate: true });
+      })
+      .catch(() => {});
   }
 }
 
